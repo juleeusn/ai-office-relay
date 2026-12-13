@@ -18,7 +18,7 @@ services:
       - key: ALLOWED_EMAILS
         sync: false
       - key: ALLOWED_ORIGINS
-        value: https://johnlee-usfk.github.io
+        value: https://juleeusn.github.io
       - key: SESSION_SECRET
         generateValue: true
       - key: SESSION_TTL_HOURS

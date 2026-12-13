@@ -9,7 +9,7 @@ from app.store import Store
 KEY = "test-shared-key-0123456789abcdefghij"
 EMAIL = "jaeung@example.com"
 SECOND = "second@example.com"
-ORIGIN = "https://johnlee-usfk.github.io"
+ORIGIN = "https://juleeusn.github.io"
 
 
 def build_app(monkeypatch, tmp_path, **env):
