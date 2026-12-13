@@ -87,7 +87,7 @@ def verify_google_id_token(id_token: str, client_id: str) -> dict:
         from google.auth.transport import requests as google_requests
         from google.oauth2 import id_token as google_id_token
     except ImportError as exc:  # pragma: no cover - 의존성 누락 시
-        raise GoogleAuthError("google-auth 패키지가 설치되어 있지 않습니다.") from exc
+        raise GoogleAuthError(f"인증 패키지 누락: {exc}") from exc
 
     try:
         claims = google_id_token.verify_oauth2_token(
