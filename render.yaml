@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: ai-office-relay
+    runtime: python
+    plan: free            # 무료 인스턴스, $0/month
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: RELAY_SHARED_KEY
+        sync: false     # Render 대시보드에서 직접 입력(금고 값)
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://johnlee-usfk.github.io
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SESSION_TTL_HOURS
+        value: "24"
+      - key: STATE_PATH
+        value: /tmp/ai-office-relay/state.json
+      - key: MAX_ITEMS
+        value: "100"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: TRUST_PROXY_HEADER
+        value: "1"
